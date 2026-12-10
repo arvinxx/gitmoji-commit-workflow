@@ -8,14 +8,14 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
         with:
-          version: 7
+          version: 10
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '16'
+          node-version: 22
 
       # 仓库没有锁文件（.npmrc 里 lockfile=false），每次都会重新解析依赖。
       # 新的 esbuild 0.28.x 与 father 的 0.17.x / umi 的 0.18.x 同时存在时，
