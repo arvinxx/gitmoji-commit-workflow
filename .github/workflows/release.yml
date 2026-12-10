@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: 26
 
       - name: Install deps
         run: pnpm install
@@ -47,7 +47,7 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: 26
 
       # npm 8 和 9 会在 `npm version` 时执行依赖树命令，进而报错退出
       # Refs: https://github.com/semantic-release/npm/issues/540

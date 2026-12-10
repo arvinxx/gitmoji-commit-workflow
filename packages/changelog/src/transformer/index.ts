@@ -15,7 +15,13 @@ const capitalizeFirstLetter = (str: string): string => {
 
 const cacheUsers = {};
 
-export default (customConfig: CustomConfig) => (commit: Commit, context: Context) => {
+export default (customConfig: CustomConfig) => (incomingCommit: Commit, context: Context) => {
+  // conventional-changelog-writer v8 传进来的 commit 是不可变对象，
+  // 这里先复制一份再改写，保持 transform 为纯函数。
+  const commit = {
+    ...incomingCommit,
+    notes: (incomingCommit.notes ?? []).map((note) => ({ ...note })),
+  };
   let discard = true;
   const issues = [];
 
