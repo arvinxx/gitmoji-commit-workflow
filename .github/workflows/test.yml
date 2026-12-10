@@ -17,8 +17,15 @@ jobs:
         with:
           node-version: '16'
 
+      # 仓库没有锁文件（.npmrc 里 lockfile=false），每次都会重新解析依赖。
+      # 新的 esbuild 0.28.x 与 father 的 0.17.x / umi 的 0.18.x 同时存在时，
+      # postinstall 会去校验错误的二进制（Expected "0.28.2" but got "0.17.19"）。
+      # esbuild 的平台二进制走 optionalDependencies，跳过脚本不影响它，这里显式跳过并单独 build。
       - name: Install deps
-        run: pnpm install
+        run: pnpm install --ignore-scripts
+
+      - name: Build packages
+        run: pnpm run build
 
       - name: Test and coverage
         run: pnpm run test:coverage
